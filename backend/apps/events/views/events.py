@@ -15,7 +15,8 @@ from ..models import Event
 @require_http_methods(["GET", "POST"])
 @never_cache
 def create_event(request: HttpRequest) -> HttpResponse:
-    form = EventForm(request.POST or None, user=request.user)
+    # Add `request.FILES or None` as the second positional argument
+    form = EventForm(request.POST or None, request.FILES or None, user=request.user)
 
     if request.method == "POST" and form.is_valid():
         event = form.save(commit=False)

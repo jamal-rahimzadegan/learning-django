@@ -4,6 +4,10 @@ from django.conf import settings
 from django.db import models
 
 
+def product_image_path(instance, filename):
+    ext = filename.split('.')[-1]
+    return f"products/{instance.id or 'temp'}/{uuid.uuid4()}.{ext}"
+
 class Event(models.Model):
     class Status(models.TextChoices):
         DRAFT = "draft", "Draft"
@@ -27,6 +31,12 @@ class Event(models.Model):
     start_time = models.DateTimeField(blank=True, null=True)
     price = models.PositiveIntegerField(help_text="Price in cents")
     capacity = models.PositiveIntegerField(blank=True, null=True)
+    image = models.ImageField(
+        upload_to=product_image_path,
+        blank=True,
+        null=True,
+        max_length=500,
+    )
 
     class Meta:
         db_table = "events"

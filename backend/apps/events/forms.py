@@ -6,6 +6,7 @@ from apps.events.models import Event
 User = get_user_model()
 
 
+
 class EventForm(forms.ModelForm):
     organizer_user = forms.ModelChoiceField(queryset=User.objects.none())
 
@@ -20,6 +21,7 @@ class EventForm(forms.ModelForm):
             "start_time",
             "price",
             "capacity",
+            "image"
         ]
 
         # Optional: Add a date/time picker widget for the start_time field

@@ -3,14 +3,13 @@
 {% block title %}Event Details{% endblock %}
 
 {% block content %}
-
   <div class="event-details">
+      {% if event.image %}
+      <img src="{{ event.image.url }}" alt="{{ event.title }}">
+    {% endif %}
     <h1>{{ event.title }}</h1>
     <p>About: {{ event.description }}</p>
     <p><strong>Date:</strong> {{ event.start_time|date:"d/m/Y" }}</p>
     <p><strong>Location:</strong> {{ event.location }}</p>
-
-
-  
+  </div>
 {% endblock %}
-
