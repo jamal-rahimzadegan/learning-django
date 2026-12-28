@@ -12,7 +12,7 @@ UV := uv run
 # Django & Setup
 # ============================================================
 
-.PHONY: install lock requirements start start-prod test migrate stripe-dev dev seed-events
+.PHONY: install lock requirements start start-prod test migrate stripe-dev dev seed-events sys-check sys-check-deploy
 
 # Syncs the environment with pyproject.toml / uv.lock
 install:
@@ -46,6 +46,11 @@ stripe-dev:
 
 dev:
 	migrate start
+
+sys-check:
+	uv run python manage.py check
+sys-check-deploy:
+	uv run python manage.py check --deploy
 
 seed-events:
 	@read -p "Number of events to create [1000]: " count; \
