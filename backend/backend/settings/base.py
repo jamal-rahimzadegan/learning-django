@@ -6,7 +6,6 @@ from dotenv import load_dotenv
 
 # ── Paths & env ──────────────────────────────────────────────
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
-load_dotenv(BASE_DIR / ".env.local")
 load_dotenv(BASE_DIR / ".env")
 
 

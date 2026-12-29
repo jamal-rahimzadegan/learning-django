@@ -77,7 +77,7 @@ docs/
 
 # Docker specific
 Dockerfile*
-docker-compose*
+docker/docker-compose.yaml
 .dockerignore
 
 # Celery & Task Queues

@@ -5,7 +5,7 @@
 PORT ?= 8000
 HOST ?= 127.0.0.1
 REDIS_PORT ?= 6379
-
+IS_WINDOWS := $(filter Windows_NT MINGW% MSYS% CYGWIN%,$(OS) $(shell uname -s 2>/dev/null))
 UV := uv run
 
 # ============================================================
@@ -26,8 +26,13 @@ lock:
 requirements:
 	uv export --format requirements-txt --no-dev > requirements.txt
 
+ifneq ($(strip $(IS_WINDOWS)),)
+start:
+	docker compose -f docker/docker-compose.yaml up -d --build
+else
 start:
 	$(UV) python manage.py runserver $(HOST):$(PORT)
+endif
 
 start-prod:
 	$(UV) gunicorn myproject.wsgi:application --bind $(HOST):$(PORT) --workers 3
