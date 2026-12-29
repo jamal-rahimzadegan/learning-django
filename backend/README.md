@@ -14,7 +14,7 @@ A Django project for managing social events, built with PostgreSQL, Redis, Djang
 - `backend/`: Main Django project directory (`settings/`, `urls.py`, `asgi.py`, `wsgi.py`).
 - `apps/accounts/`: User authentication and account management.
 - `apps/events/`: Event and ticket models, views, API endpoints, and management commands (`seed_events`).
-- `docker/`: Docker configuration (`Dockerfile`, `entrypoint.sh`, `docker-compose.yaml`, `docker-compose.override.yml`, `postgres/init.sql`).
+- `docker/`: Docker configuration (`Dockerfile`, `entrypoint.sh`, `docker-compose.yaml`, `postgres/init.sql`).
 - `templates/`: HTML templates.
 - `static/`: Static files (CSS, JS, images).
 

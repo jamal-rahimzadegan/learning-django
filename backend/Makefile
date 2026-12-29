@@ -22,10 +22,6 @@ install:
 lock:
 	uv lock
 
-# Exports uv.lock to requirements.txt for deployments/Docker if needed
-requirements:
-	uv export --format requirements-txt --no-dev > requirements.txt
-
 ifneq ($(strip $(IS_WINDOWS)),)
 start:
 	docker compose -f docker/docker-compose.yaml up -d --build
@@ -57,9 +53,16 @@ sys-check:
 sys-check-deploy:
 	uv run python manage.py check --deploy
 
-seed-events:
-	@$(UV) python scripts/seed_events.py
+ifeq ($(OS),Windows_NT)
+COMPOSE_FILE := docker/docker-compose.yaml
+DC := $(shell docker compose version >/dev/null 2>&1 && echo docker compose || echo docker-compose)
 
+seed-events:
+	$(DC) -f "$(COMPOSE_FILE)" run --rm backend python scripts/seed_events.py
+
+createsuperuser:
+	$(DC) -f "$(COMPOSE_FILE)" run --rm backend python manage.py createsuperuser
+endif
 
 
 # ============================================================
