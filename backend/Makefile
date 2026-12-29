@@ -6,6 +6,8 @@ PORT ?= 8000
 HOST ?= 127.0.0.1
 REDIS_PORT ?= 6379
 IS_WINDOWS := $(filter Windows_NT MINGW% MSYS% CYGWIN%,$(OS) $(shell uname -s 2>/dev/null))
+COMPOSE_FILE := docker/docker-compose.yaml
+DC := $(shell docker compose version >/dev/null 2>&1 && echo docker compose || echo docker-compose)
 UV := uv run
 
 # ============================================================
@@ -54,14 +56,16 @@ sys-check-deploy:
 	uv run python manage.py check --deploy
 
 ifeq ($(OS),Windows_NT)
-COMPOSE_FILE := docker/docker-compose.yaml
-DC := $(shell docker compose version >/dev/null 2>&1 && echo docker compose || echo docker-compose)
-
 seed-events:
 	$(DC) -f "$(COMPOSE_FILE)" run --rm backend python scripts/seed_events.py
-
 createsuperuser:
 	$(DC) -f "$(COMPOSE_FILE)" run --rm backend python manage.py createsuperuser
+
+else
+seed-events:
+	@$(UV) python scripts/seed_events.py
+createsuperuser:
+	@$(UV) python manage.py createsuperuser
 endif
 
 
