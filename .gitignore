@@ -3,8 +3,9 @@
 # ==========================================
 .env
 backend/.env.local
-!.env.example
 *.env
+!.env.example
+!backend/.env.example
 env/
 venv/
 ENV/
@@ -59,6 +60,7 @@ celerybeat-schedule.*
 celerybeat-schedule*
 celerybeat.pid
 *.pid
+pgdata/
 
 # ==========================================
 # Redis & Caching
