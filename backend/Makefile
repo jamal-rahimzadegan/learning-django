@@ -53,9 +53,7 @@ sys-check-deploy:
 	uv run python manage.py check --deploy
 
 seed-events:
-	@read -p "Number of events to create [1000]: " count; \
-	count=$${count:-1000}; \
-	$(UV) python manage.py seed_events --count "$$count"
+	@$(UV) python scripts/seed_events.py
 
 
 
